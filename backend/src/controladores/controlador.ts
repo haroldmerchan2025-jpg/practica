@@ -1,5 +1,5 @@
 import {Request, Response} from "express";
-import { db } from "../configuracion/db";
+import { pool } from "../configuracion/db";
 
 export const crearComentario = async (req: Request, res: Response) => {
 
@@ -10,7 +10,7 @@ export const crearComentario = async (req: Request, res: Response) => {
         (nombre, comentario)
             values('${nombre}', '${comentario}') `
 
-        await db.query(query);
+        await pool.query(query);
 
 
         res.status(201).json({

@@ -1,0 +1,12 @@
+rules:
+  - id: sql-injection-pool-query
+    mode: taint
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "SQL Injection detectada: estás pasando datos de req.body directamente en el string SQL. Usa consultas parametrizadas ($1, $2)."
+    pattern-sources:
+      - pattern: req.body
+    pattern-sinks:
+      - patterns:
+          - pattern: $POOL.query($QUERY, ...)
+          - focus-metavariable: $QUERY
